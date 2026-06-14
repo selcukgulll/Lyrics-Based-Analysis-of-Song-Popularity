@@ -1,0 +1,432 @@
+{
+  "data": {
+    "tracks_shape": [
+      101939,
+      4
+    ],
+    "lyrics_shape": [
+      94954,
+      8
+    ],
+    "merged_shape": [
+      94954,
+      12
+    ],
+    "valid_shape": [
+      79420,
+      12
+    ],
+    "clean_shape": [
+      74343,
+      9
+    ],
+    "features": [
+      "mean_syllables_word",
+      "mean_words_sentence",
+      "n_sentences",
+      "n_words",
+      "repetition_similarity",
+      "lexical_diversity"
+    ]
+  },
+  "descriptive": {
+    "count": {
+      "popularity": 74343.0,
+      "mean_syllables_word": 74343.0,
+      "mean_words_sentence": 74343.0,
+      "n_sentences": 74343.0,
+      "n_words": 74343.0,
+      "repetition_similarity": 74343.0,
+      "lexical_diversity": 74343.0
+    },
+    "mean": {
+      "popularity": 41.2298,
+      "mean_syllables_word": 1.4412,
+      "mean_words_sentence": 3.7938,
+      "n_sentences": 50.9506,
+      "n_words": 310.7623,
+      "repetition_similarity": 0.0604,
+      "lexical_diversity": 0.5594
+    },
+    "std": {
+      "popularity": 17.0241,
+      "mean_syllables_word": 0.3226,
+      "mean_words_sentence": 3.2065,
+      "n_sentences": 25.1937,
+      "n_words": 179.2313,
+      "repetition_similarity": 0.0638,
+      "lexical_diversity": 0.1136
+    },
+    "min": {
+      "popularity": 0.0,
+      "mean_syllables_word": 1.0,
+      "mean_words_sentence": 0.86,
+      "n_sentences": 2.0,
+      "n_words": 27.0,
+      "repetition_similarity": 0.0,
+      "lexical_diversity": 0.0
+    },
+    "25%": {
+      "popularity": 30.0,
+      "mean_syllables_word": 1.21,
+      "mean_words_sentence": 3.0,
+      "n_sentences": 34.0,
+      "n_words": 194.0,
+      "repetition_similarity": 0.0246,
+      "lexical_diversity": 0.48
+    },
+    "50%": {
+      "popularity": 42.0,
+      "mean_syllables_word": 1.31,
+      "mean_words_sentence": 3.5,
+      "n_sentences": 47.0,
+      "n_words": 275.0,
+      "repetition_similarity": 0.0455,
+      "lexical_diversity": 0.57
+    },
+    "75%": {
+      "popularity": 53.0,
+      "mean_syllables_word": 1.64,
+      "mean_words_sentence": 4.1,
+      "n_sentences": 64.0,
+      "n_words": 383.0,
+      "repetition_similarity": 0.0754,
+      "lexical_diversity": 0.65
+    },
+    "max": {
+      "popularity": 97.0,
+      "mean_syllables_word": 3.16,
+      "mean_words_sentence": 99.0,
+      "n_sentences": 388.0,
+      "n_words": 1955.0,
+      "repetition_similarity": 0.9643,
+      "lexical_diversity": 0.78
+    }
+  },
+  "hypothesis": {
+    "low_q": 0.48,
+    "high_q": 0.65,
+    "low_n": 18726,
+    "high_n": 18892,
+    "low_mean": 44.40126027982484,
+    "high_mean": 37.16816641964853,
+    "low_median": 45.0,
+    "high_median": 39.0,
+    "u_stat": 218627736.0,
+    "p": 0.0
+  },
+  "split": {
+    "train_full": 59474,
+    "test": 14869,
+    "train_tune": 47579,
+    "validation": 11895
+  },
+  "metrics": {
+    "Naive mean baseline": {
+      "MAE": 13.583793897763845,
+      "RMSE": 16.944791536655035,
+      "R2": -2.0013842993549247e-05
+    },
+    "Ridge before tuning": {
+      "MAE": 13.329548663063735,
+      "RMSE": 16.632082508635147,
+      "R2": 0.03654930848425142
+    },
+    "Ridge after tuning": {
+      "MAE": 13.330637802252626,
+      "RMSE": 16.632571441886267,
+      "R2": 0.03649266254077799
+    },
+    "Decision Tree before tuning": {
+      "MAE": 12.028413285422447,
+      "RMSE": 16.27505594120254,
+      "R2": 0.0774684849071553
+    },
+    "Decision Tree after tuning": {
+      "MAE": 11.486904063045628,
+      "RMSE": 14.919441124653424,
+      "R2": 0.22475077427104495
+    }
+  },
+  "tuning": {
+    "ridge_alpha_grid": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "ridge_validation": [
+      {
+        "alpha": 0.01,
+        "val_MAE": 13.351065743494713
+      },
+      {
+        "alpha": 0.1,
+        "val_MAE": 13.351065629047735
+      },
+      {
+        "alpha": 1,
+        "val_MAE": 13.351064484639407
+      },
+      {
+        "alpha": 10,
+        "val_MAE": 13.35105308732179
+      },
+      {
+        "alpha": 100,
+        "val_MAE": 13.350944665727246
+      },
+      {
+        "alpha": 1000,
+        "val_MAE": 13.350209068449454
+      }
+    ],
+    "selected_alpha": 1000,
+    "tree_grid": [
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "val_MAE": 13.234782044638765
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 25,
+        "val_MAE": 13.235285441159286
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 50,
+        "val_MAE": 13.235751993345074
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 100,
+        "val_MAE": 13.233999293868404
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 200,
+        "val_MAE": 13.243055173181364
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "val_MAE": 12.793113959163568
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 25,
+        "val_MAE": 12.801762836667548
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.837941149899772
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.919142058400787
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 200,
+        "val_MAE": 13.042957158397819
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 10,
+        "val_MAE": 12.465531431167381
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 25,
+        "val_MAE": 12.538596745485922
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.622646714265764
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.719796405619336
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 200,
+        "val_MAE": 12.900370502823629
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "val_MAE": 12.154401957464039
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 25,
+        "val_MAE": 12.205805020145666
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.357741507978512
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.577270182551132
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 200,
+        "val_MAE": 12.7814149579684
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "val_MAE": 11.867765991546948
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 25,
+        "val_MAE": 12.00224843616112
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.2166505894155
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.519524318435863
+      },
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 200,
+        "val_MAE": 12.773213815723208
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 10,
+        "val_MAE": 11.608146441339944
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 25,
+        "val_MAE": 11.824581310141008
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.068311023462668
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.488250237799264
+      },
+      {
+        "max_depth": 16,
+        "min_samples_leaf": 200,
+        "val_MAE": 12.752663408342968
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 10,
+        "val_MAE": 11.568836689415038
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 25,
+        "val_MAE": 11.775852820914611
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 50,
+        "val_MAE": 12.053256593926957
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 100,
+        "val_MAE": 12.485521199230664
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 200,
+        "val_MAE": 12.751746937580155
+      }
+    ],
+    "selected_tree_params": {
+      "max_depth": null,
+      "min_samples_leaf": 10
+    }
+  },
+  "wilcoxon": {
+    "best_model": "Decision Tree tuned",
+    "best_vs_baseline_stat_p": [
+      44705735.0,
+      1.1164963438391498e-90
+    ],
+    "decision_tree_vs_ridge_stat_p": [
+      46023650.0,
+      6.460938335019745e-70
+    ]
+  },
+  "importance": [
+    {
+      "feature": "n_words",
+      "importance_mean": 0.242034
+    },
+    {
+      "feature": "repetition_similarity",
+      "importance_mean": 0.178036
+    },
+    {
+      "feature": "mean_words_sentence",
+      "importance_mean": 0.162137
+    },
+    {
+      "feature": "mean_syllables_word",
+      "importance_mean": 0.146156
+    },
+    {
+      "feature": "lexical_diversity",
+      "importance_mean": 0.139314
+    },
+    {
+      "feature": "n_sentences",
+      "importance_mean": 0.132323
+    }
+  ],
+  "ridge_coefficients": [
+    {
+      "feature": "mean_syllables_word",
+      "ridge_coef": 1.308745
+    },
+    {
+      "feature": "mean_words_sentence",
+      "ridge_coef": -0.941376
+    },
+    {
+      "feature": "n_sentences",
+      "ridge_coef": 0.276866
+    },
+    {
+      "feature": "n_words",
+      "ridge_coef": 0.833899
+    },
+    {
+      "feature": "repetition_similarity",
+      "ridge_coef": -1.070879
+    },
+    {
+      "feature": "lexical_diversity",
+      "ridge_coef": -3.325787
+    }
+  ]
+}
